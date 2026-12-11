@@ -21,8 +21,7 @@ def ajouter_notes(cne):
             note.append(n)
             j+=1
     etudiant[cne]["notes"] = note
-def calculer_moyenne():
-    for cne in etudiant:
+def calculer_moyenne(cne):
         notes = etudiant[cne]["notes"]
 
         if len(notes) == 0:
@@ -31,7 +30,6 @@ def calculer_moyenne():
             m = sum(notes) / len(notes)
 
         etudiant[cne]["moyenne"] = m
-        print("Les moyennes sont:",etudiant[cne]["moyenne"])
 def afficher_resultats():
     for cne in etudiant:
         m = etudiant[cne]["moyenne"]
@@ -102,10 +100,16 @@ while True:
         cne = int(input("CNE :"))
         if cne in etudiant:
             ajouter_notes(cne)
+            calculer_moyenne(cne)
         else:
             print("Etudiant introuvable")
     elif choix=="5":
-        calculer_moyenne()
+        cne = int(input("CNE :"))
+        if cne in etudiant:
+            print("la moyenne ast : ",etudiant[cne]["moyenne"])
+        else:
+            print("Etudiant introuvable")
+       
     elif choix=="6":
         afficher_resultats()
     elif choix=="7":
